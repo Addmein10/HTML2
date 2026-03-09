@@ -1,0 +1,49 @@
+:root { --paper: #f4f1ea; --blue-tape: rgba(91, 164, 207, 0.3); }
+
+body {
+    background-color: var(--paper);
+    background-image: url("https://www.transparenttextures.com/patterns/asfalt-dark.png");
+    font-family: 'Courier New', Courier, monospace;
+    margin: 0; color: #333; opacity: 1;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+body.fade-out { opacity: 0; transform: translateY(15px); }
+.container { max-width: 1000px; margin: 0 auto; padding: 40px 20px; text-align: center; }
+nav { padding: 30px 0; text-align: center; }
+nav a { margin: 0 15px; color: #333; text-decoration: none; font-weight: bold; border-bottom: 1px dashed #999; }
+
+/* Slideshow System */
+.slideshow-controls { margin-bottom: 20px; }
+.scrap-button { background: white; border: 1px solid #ccc; padding: 8px 15px; font-family: inherit; cursor: pointer; box-shadow: 2px 2px 0px #ccc; }
+.slideshow-container { position: relative; width: 100%; max-width: 850px; height: 550px; margin: 0 auto; }
+.index-feature { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: white; padding: 15px; box-shadow: 4px 8px 20px rgba(0,0,0,0.1); opacity: 0; transition: opacity 0.8s ease; z-index: 1; pointer-events: none; }
+.index-feature.active { opacity: 1; z-index: 2; pointer-events: auto; }
+.index-feature img { width: 100%; height: 100%; object-fit: cover; }
+.nav-arrow { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.8); border: none; font-size: 2rem; padding: 10px; cursor: pointer; z-index: 20; display: none; }
+.manual-mode .nav-arrow { display: block; }
+.prev { left: -60px; } .next { right: -60px; }
+
+/* Grid Cards */
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 40px; }
+.card { background: white; padding: 10px 10px 30px; box-shadow: 2px 4px 10px rgba(0,0,0,0.1); position: relative; }
+.card img { width: 100%; height: 250px; object-fit: cover; }
+.card::before, .index-feature::before { content: ''; position: absolute; top: -10px; left: 50%; transform: translateX(-50%); width: 80px; height: 25px; background: var(--blue-tape); z-index: 10; }
+
+/* ID Card */
+.id-card.expanded { width: 600px; background: #e8e4d8; border: 3px solid #333; border-radius: 12px; box-shadow: 15px 15px 0px rgba(0,0,0,0.05); }
+.id-header { background: #333; color: white; padding: 12px; font-weight: bold; font-family: sans-serif; }
+.id-body { display: flex; padding: 25px; gap: 25px; background: #fff; margin: 15px; border-radius: 6px; }
+.id-photo { width: 180px; height: 220px; border: 2px solid #333; position: relative; overflow: hidden; }
+.id-photo img { width: 100%; height: 100%; object-fit: cover; transition: filter 0.3s; }
+.id-photo:hover img { filter: brightness(0.4); }
+.id-overlay { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; font-size: 0.8rem; font-weight: bold; opacity: 0; pointer-events: none; }
+.id-photo:hover .id-overlay { opacity: 1; }
+.id-info { text-align: left; font-size: 0.9rem; font-family: sans-serif; flex: 1; }
+.id-barcode { height: 40px; background: repeating-linear-gradient(90deg, #333, #333 2px, transparent 2px, transparent 5px); margin-top: 20px; opacity: 0.7; }
+
+/* Game Layer */
+#gameOverlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); backdrop-filter: blur(5px); z-index: 999; }
+#pong { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1000; border: 5px solid #333; }
+.caption { font-size: 0.7rem; color: #777; margin-top: 10px; font-style: italic; }
+.group-header { text-align: left; margin-top: 50px; font-weight: bold; opacity: 0.6; }

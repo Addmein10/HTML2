@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Rafael Macias Studio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="fade-out">
+    <nav>
+        <a href="index.html">home</a>
+        <a href="design.html">design</a>
+        <a href="photography.html">photo</a>
+        <a href="contact.html">contact</a>
+    </nav>
+
+    <div class="container">
+        <h1 style="font-family: serif; font-style: italic; font-size: 3rem;">Rafael Macias</h1>
+        
+        <div class="slideshow-controls">
+            <button id="toggleMode" class="scrap-button">Mode: Auto-Rotate</button>
+        </div>
+
+        <div class="slideshow-container">
+            <button class="nav-arrow prev" onclick="changeSlide(-1)">&#10094;</button>
+            <button class="nav-arrow next" onclick="changeSlide(1)">&#10095;</button>
+
+            <div class="index-feature active"><img src="Trash.png" alt="Trash"></div>
+            <div class="index-feature"><img src="Sand.png" alt="Sand"></div>
+            <div class="index-feature"><img src="Pattern.png" alt="Pattern"></div>
+            <div class="index-feature"><img src="Love.png" alt="Love"></div>
+            <div class="index-feature"><img src="Hall.png" alt="Hall"></div>
+        </div>
+
+        <div class="group-header" style="text-align: center; margin-top: 80px;"></div>
+        <div class="grid-3">
+            <div class="card"><img src="Pat.png"><p class="caption">Celebrity Collage</p></div>
+            <div class="card"><img src="Flower.png"><p class="caption">Flower showing color & Emphasis</p></div>
+            <div class="card"><img src="Sun.png"><p class="caption">Sunset using gradients</p></div>
+        </div>
+    </div>
+
+    <script src="transitions.js"></script>
+    <script>
+        let currentIndex = 0;
+        let isAuto = true;
+        let slideInterval;
+        const slides = document.querySelectorAll('.index-feature');
+        const toggleBtn = document.getElementById('toggleMode');
+        const container = document.querySelector('.slideshow-container');
+
+        function updateSlides(newIndex) {
+            slides[currentIndex].classList.remove('active');
+            currentIndex = (newIndex + slides.length) % slides.length;
+            slides[currentIndex].classList.add('active');
+        }
+
+        function changeSlide(step) { updateSlides(currentIndex + step); }
+
+        function startAuto() { slideInterval = setInterval(() => changeSlide(1), 5000); }
+
+        toggleBtn.addEventListener('click', () => {
+            isAuto = !isAuto;
+            if (isAuto) {
+                toggleBtn.innerText = "Mode: Auto-Rotate";
+                container.classList.remove('manual-mode');
+                startAuto();
+            } else {
+                toggleBtn.innerText = "Mode: Manual";
+                container.classList.add('manual-mode');
+                clearInterval(slideInterval);
+            }
+        });
+        startAuto();
+    </script>
+</body>
+</html>

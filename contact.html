@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="fade-out">
+    <nav><a href="index.html">home</a><a href="design.html">design</a><a href="photography.html">photo</a><a href="contact.html">contact</a></nav>
+
+    <div class="container" style="display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 80vh;">
+        <div class="id-card expanded">
+            <div class="id-header">Meet the Artist</div>
+            <div class="id-body">
+                <div class="id-photo" onclick="initGame(event)" style="cursor: pointer;">
+                    <img src="Golf.png" alt="ID Photo">
+                    <div class="id-overlay">INITIATE ASCENT</div>
+                </div>
+                <div class="id-info">
+                    <p><strong>NAME:</strong> Rafael Macias</p>
+                    <p><strong>GRADE:</strong> 11</p>
+                     <p><strong>CLASS:</strong> Digital Media</p>
+                     <p><strong>Period:</strong> 3</p>
+                    <hr>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="gameOverlay" onclick="closeGame()"></div>
+    <canvas id="pong" width="400" height="600" tabindex="0"></canvas>
+    
+    <script src="transitions.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
